@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Awareness Training</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3f8;
+            color: #17283c;
+        }
+        header {
+            background: #10243a;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        header h1 {
+            color: #66e0c5;
+            margin-bottom: 10px;
+        }
+        main {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 0 16px;
+        }
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+        }
+        h2 {
+            color: #087e78;
+            margin-top: 0;
+        }
+        li {
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+        .tag {
+            display: inline-block;
+            background: #e2f7f2;
+            color: #087e78;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+        .question {
+            padding: 15px 0;
+            border-bottom: 1px solid #e4eaf0;
+        }
+        button {
+            background: #087e78;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 20px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        button:hover {
+            background: #06635f;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        footer {
+            text-align: center;
+            color: #63758a;
+            padding: 25px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <span class="tag">CYBER SECURITY AWARENESS</span>
+    <h1>Stop. Check. Verify.</h1>
+    <p>Learn how to recognize and respond to phishing attacks.</p>
+</header>
+<main>
+    <section class="card">
+        <h2>What is Phishing?</h2>
+        <p>Phishing is a type of cyber attack in which attackers pretend to be trusted people or organizations to trick users into sharing sensitive information.</p>
+        <p>Attackers may try to steal passwords, banking details, personal information, or install harmful software.</p>
+    </section>
+    <section class="card">
+        <h2>Warning Signs of Phishing</h2>
+        <ul>
+            <li>
+                Unexpected urgent messages or threats.
+            </li>
+            <li>
+                Suspicious sender email addresses.
+            </li>
+            <li>
+                Unknown or misspelled website links.
+            </li>
+            <li>
+                Unexpected attachments.
+            </li>
+            <li>
+                Requests for passwords or verification codes.
+            </li>
+        </ul>
+    </section>
+    <section class="card">
+        <h2>How to Stay Safe</h2>
+        <ul>
+            <li>
+                Never click suspicious links.
+            </li>
+            <li>
+                Check the sender's email address carefully.
+            </li>
+            <li>
+                Never share your passwords.
+            </li>
+            <li>
+                Use strong and unique passwords.
+            </li>
+            <li>
+                Enable two-factor authentication.
+            </li>
+            <li>
+                Report suspicious messages.
+            </li>
+        </ul>
+    </section>
+    <section class="card">
+        <h2>Phishing Awareness Quiz</h2>
+        <form id="quiz">
+            <div class="question">
+                <p>
+                    <b>
+                        1. What is phishing?
+                    </b>
+                </p>
+                <label>
+                    <input type="radio" name="q1" value="a">
+                    A type of computer hardware
+                </label>
+                <br><br>
+                <label>
+                    <input type="radio" name="q1" value="b">
+                    A cyber attack used to steal information
+                </label>
+            </div>
+            <div class="question">
+                <p>
+                    <b>
+                        2. What should you do with a suspicious link?
+                    </b>
+                </p>
+                <label>
+                    <input type="radio" name="q2" value="a">
+                    Click it immediately
+                </label>
+                <br><br>
+                <label>
+                    <input type="radio" name="q2" value="b">
+                    Avoid clicking and verify independently
+                </label>
+            </div>
+            <div class="question">
+                <p>
+                    <b>
+                        3. Should you share your password with strangers?
+                    </b>
+                </p>
+                <label>
+                    <input type="radio" name="q3" value="a">
+                    Yes
+                </label>
+                <br><br>
+                <label>
+                    <input type="radio" name="q3" value="b">
+                    No
+                </label>
+            </div>
+            <button type="submit">
+            Submit Answers
+            </button>
+            <p id="result"></p>
+        </form>
+    </section>
+</main>
+<footer>
+    <p>Cyber Security Awareness Training</p>
+    <p>Stay Alert. Stay Secure</p>
+</footer>
+<script>
+    document.getElementById("quiz").addEventListener(
+        "submit",
+        function(event) {
+            event.preventDefault();
+            const answers = {
+                q1: "b",
+                q2: "b",
+                q3: "b"
+            };
+            let score = 0;
+            for (const question in answers) {
+                const selected = document.querySelector(
+                    'input[name="' + question + '"]:checked'
+                );
+                if (
+                    selected &&
+                    selected.value === answers[question]
+                ) {
+                    score++;
+                }
+            }
+            document.getElementById("result").textContent =
+                "Your Score: " + score + "/3";
+            if (score === 3) {
+                document.getElementById("result").textContent +=
+                " Excellent! All answers are correct.";
+            } else {
+                document.getElementById("result").textContent +=
+                " Review the material and try again.";
+            }
+        }
+    );
+</script>
+</body>
+</html>
